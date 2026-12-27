@@ -1,0 +1,48 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const [lead, ...featured] = projects.filter((p) => p.data.featured);
+const more = projects.filter((p) => !p.data.featured);
+---
+<Base title="Computers" description="My home network, Mac tools and other computer projects.">
+  <div class="wrap computers">
+    <h1>Computers</h1>
+    <p class="lede">The projects I'm working on, what each one does and how it's put together.</p>
+    <article class="lead">
+      <div>
+        <h2><a href={`/computers/${lead.id}/`}>{lead.data.title}</a></h2>
+        <p class="summary">{lead.data.summary}</p>
+        <p class="stack">{lead.data.stack.join(', ')}</p>
+      </div>
+      <ul>{lead.data.highlights.map((h) => <li>{h}</li>)}</ul>
+    </article>
+    <div class="featured">
+      {featured.map(({ id, data }) => (
+        <article>
+          <h2><a href={`/computers/${id}/`}>{data.title}</a></h2>
+          <p>{data.summary}</p>
+          <p class="stack">{data.stack.join(', ')}</p>
+        </article>
+      ))}
+    </div>
+
+    <h2 class="more">Side Quests</h2>
+    <ul class="projects">
+      {more.map(({ id, data }) => (
+        <li>
+          <div class="text">
+            <h3><a href={`/computers/${id}/`}>{data.title}</a></h3>
+            <p>{data.summary}</p>
+            <p class="stack">{data.stack.join(', ')}</p>
+            {data.images[0] && (
+              <Image class="thumb" loading="eager" src={data.images[0].src} alt={data.images[0].alt} width={720} />
+            )}
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Base>

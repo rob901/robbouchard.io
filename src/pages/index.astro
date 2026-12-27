@@ -1,0 +1,23 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import ConeRun from '../components/ConeRun.astro';
+import photo from '../assets/rob-in-car.jpg';
+---
+<Base description="Rob Bouchard is passionate about building and fixing. See my computer projects and racecar build.">
+  <section class="hero">
+    <div class="wrap">
+      <h1>Hey, Rob here</h1>
+      <p class="intro">I'm passionate about building and fixing. Check out my <a href="/computers/">computer projects</a> and <a href="/cars/">racecar build</a>.</p>
+    </div>
+    <ConeRun />
+  </section>
+  <section class="wrap about">
+    <Image class="photo" src={photo} alt="Rob strapped into the driver's seat with a red racing harness, a white helmet in the foreground" widths={[640, 1000, 1600]} sizes="(max-width: 760px) 100vw, 640px" loading="eager" />
+    <div class="prose">
+      <p>I've always been interested in the tools that everyone uses daily, but may not fully appreciate. When something works, nobody thinks about it. When it quits, I want to take it apart, find out why, and put it back together better than it was.</p>
+      <p>Computer work was a natural fit and has become both a career and passion. There's always something new to learn, and always something that could run a little better.</p>
+      <p>In my offline time I'm usually elbow deep fixing whatever broke after my last race day. Then I go out and find the next thing to break.</p>
+    </div>
+  </section>
+</Base>

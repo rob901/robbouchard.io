@@ -1,0 +1,72 @@
+---
+// Decorative: traces leave a motherboard's CPU, bundle together and become
+// the racing line of an autocross course.
+const cones = [
+  [510, 132], [510, 206], [620, 118], [730, 200], [840, 102],
+  [908, 75], [953, 111], [1060, 205], [1130, 114], [1130, 180],
+];
+const bus = [-12, -6, 0, 6, 12];
+const pins = Array.from({ length: 8 }, (_, i) => i * 12);
+---
+<svg class="course" viewBox="0 0 1200 290" aria-hidden="true">
+  <defs>
+    <linearGradient id="fade-in" gradientUnits="userSpaceOnUse" x1="370" x2="480" y1="0" y2="0">
+      <stop offset="0" stop-color="#000" /><stop offset="1" stop-color="#fff" />
+    </linearGradient>
+    <linearGradient id="fade-out" gradientUnits="userSpaceOnUse" x1="400" x2="490" y1="0" y2="0">
+      <stop offset="0" stop-color="#fff" /><stop offset="1" stop-color="#000" />
+    </linearGradient>
+    <mask id="road-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="290"><rect width="1200" height="290" fill="url(#fade-in)" /></mask>
+    <mask id="board-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="290"><rect width="1200" height="290" fill="url(#fade-out)" /></mask>
+  </defs>
+
+  <g mask="url(#road-mask)">
+    <path class="road" pathLength="1" d="M360 165 L500 165 C560 165 570 182 620 182 S680 136 730 136 S790 166 840 166 S900 125 930 95 S1005 40 1045 90 S1090 147 1130 147 L1200 147" />
+  </g>
+
+  <g mask="url(#board-mask)">
+    <g class="trace">
+      {bus.map((d) => <path pathLength="1" d={`M222 ${145 + d} H${262 - d * 0.41} l20 20 H500`} />)}
+      {[0, 1, 2, 3].map((i) => <path pathLength="1" d={`M${150 + i * 14} 93 V${54 + i * 6} l20 -20 H290`} />)}
+      {[0, 1, 2].map((i) => <path pathLength="1" d={`M${156 + i * 14} 197 V${238 - i * 8} l12 12 H238`} />)}
+      {[0, 1, 2, 3, 4].map((i) => <path pathLength="1" d={`M92 ${113 + i * 16} H118`} />)}
+      <path pathLength="1" d="M342 40 H372 l22 22 H450" />
+      <path pathLength="1" d="M342 50 H362 l34 34 H428" />
+      <path pathLength="1" d="M342 60 H352 l46 46 H440" />
+    </g>
+    <g class="part">
+      {[24, 42, 60, 78].map((x) => <rect x={x} y="62" width="11" height="166" rx="2" />)}
+      <rect x="120" y="95" width="100" height="100" rx="4" />
+      <rect x="138" y="113" width="64" height="64" rx="3" />
+      <rect x="292" y="26" width="48" height="44" rx="3" />
+      <rect x="240" y="214" width="170" height="11" rx="2" />
+      <rect x="240" y="242" width="170" height="11" rx="2" />
+      <circle cx="250" cy="82" r="8" /><circle cx="274" cy="82" r="8" />
+      <circle cx="298" cy="102" r="8" /><circle cx="322" cy="102" r="8" />
+    </g>
+    <g class="pad">
+      {pins.map((p) => <><rect x={126.5 + p} y="99" width="4" height="4" /><rect x={126.5 + p} y="187" width="4" height="4" /></>)}
+      <circle cx="450" cy="62" r="4" /><circle cx="428" cy="84" r="4" /><circle cx="440" cy="106" r="4" />
+    </g>
+  </g>
+
+  {cones.map(([x, y]) => (
+    <g transform={`translate(${x} ${y})`}>
+      <path d="M-3 -16h6l7 24h-20z" class="cone" />
+      <path d="M-5.3 -8h10.6l2 7h-14.6z" class="stripe" />
+      <rect x="-14" y="8" width="28" height="4" rx="1" class="cone" />
+    </g>
+  ))}
+</svg>
+<style>
+  .course { --copper: #a88a60; display: block; width: 100%; height: auto; overflow: visible; }
+  .road { fill: none; stroke: var(--line); stroke-width: 28; stroke-dasharray: 1; animation: draw 1.61s .52s cubic-bezier(.3,.1,.2,1) both; }
+  .trace path { fill: none; stroke: var(--copper); stroke-width: 2; stroke-linejoin: round; stroke-dasharray: 1; animation: draw .92s ease-out both; }
+  .part > * { fill: var(--bg); stroke: var(--copper); stroke-width: 2; }
+  .pad > * { fill: var(--cone); }
+  .cone { fill: var(--cone); }
+  .stripe { fill: var(--panel); }
+  @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @media (prefers-reduced-motion: reduce) { .road, .trace path { animation: none; } }
+  @media (max-width: 640px) { .course { width: 175%; } }
+</style>

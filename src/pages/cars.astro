@@ -1,0 +1,70 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import photo from '../assets/mx5-autocross.jpg';
+---
+<Base title="Cars" description="Rob Bouchard's 2013 Mazda MX-5: turbo kit, custom aero, MCS suspension and autocross with NE-SVT.">
+  <div class="wrap cars">
+    <h1>2013 Mazda MX-5</h1>
+    <p class="lede">This is what I'm usually elbow deep in. It's a turbocharged autocross car, and it's never quite finished.</p>
+    <Image class="photo" src={photo} alt="Rob's black Mazda MX-5 with a large rear wing and front splitter, number 109, cornering hard past orange cones" widths={[640, 1200, 2000]} sizes="(max-width: 1200px) 100vw, 1152px" loading="eager" />
+    <dl class="outline">
+      <div>
+        <dt>Engine</dt>
+        <dd>The stock engine, with a Flyin' Miata stage 1 turbo kit bolted to it.</dd>
+      </div>
+      <div>
+        <dt>Aero</dt>
+        <dd>Custom built by <a href="https://www.instagram.com/ryfabmotorsports/">RyFab Motorsports</a>.</dd>
+      </div>
+      <div>
+        <dt>Suspension</dt>
+        <dd>MCS two-way dampers with remote reservoirs.</dd>
+      </div>
+      <div>
+        <dt>Wheels and tires</dt>
+        <dd>17x9 RPF1s on a square 245 setup, so all four corners match.</dd>
+      </div>
+      <div>
+        <dt>Upcoming projects</dt>
+        <dd>Fender flares, to make room for 18x11s and a square 285 setup.</dd>
+      </div>
+      <div>
+        <dt>Race days</dt>
+        <dd>I run with NE-SVT, my racing club! Check out <a href="https://ne-svt.org">ne-svt.org</a> for more information.</dd>
+      </div>
+    </dl>
+    <section class="story">
+      <h2>The Car Story</h2>
+      <div class="prose">
+        <p>After a year with a <a href="/photos/mk5-supra.jpg" data-photo="supra">MK-V Supra</a> I decided I wanted to build something, rather than buying. I sold the Supra and found this MX-5 in Texas. A woman by the name of Elaine had purchased it brand new off of the showroom floor on her 65th birthday and drove it for 10 years in Dallas, Texas.</p>
+        <p>When it came time to sell, she posted an ad on her local Craigslist offering the vehicle for a reasonable price.</p>
+        <p>I, at that same time, was using a "search all cities Craigslist" app to locate this exact spec Miata: black, Club edition, unmodified, southern vehicle with no rust.</p>
+        <p>After multiple phone calls and reassurances that I am in fact not a scam, our paths finally crossed in person after I flew to Dallas over a weekend to meet her and her husband Andy and purchase the vehicle. They graciously helped me ship the vehicle back to Massachusetts and I have been modifying it ever since.</p>
+      </div>
+    </section>
+  </div>
+
+  <dialog id="supra" class="popup" aria-label="Photo of Rob's MK-V Supra">
+    <form method="dialog">
+      <button aria-label="Close photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 19 19M19 5 5 19" /></svg></button>
+    </form>
+    <img src="/photos/mk5-supra.jpg" alt="Rob's blue MK-V Toyota Supra with bronze wheels and the number 16 on the door" width="2000" height="1334" loading="lazy" />
+  </dialog>
+</Base>
+
+<script>
+  // Photo links open in a popup. Without JavaScript they still open the photo.
+  document.querySelectorAll<HTMLAnchorElement>('a[data-photo]').forEach((link) => {
+    const popup = document.getElementById(link.dataset.photo!) as HTMLDialogElement;
+    link.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      popup.showModal();
+    });
+    // A click on the dimmed page behind the popup closes it.
+    popup.addEventListener('click', (e) => {
+      if (e.target === popup) popup.close();
+    });
+  });
+</script>
