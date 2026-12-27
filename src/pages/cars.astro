@@ -1,13 +1,23 @@
 ---
-import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import photo from '../assets/mx5-autocross.jpg';
+import PhotoCarousel from '../components/PhotoCarousel.astro';
+import autocross from '../assets/mx5-autocross.jpg';
+import turboInstall from '../assets/mx5-turbo-install.jpg';
+import engine from '../assets/mx5-engine.jpg';
+import interior from '../assets/mx5-interior.jpg';
+
+const photos = [
+  { src: autocross, alt: "Rob's black Mazda MX-5 with a large rear wing and front splitter, number 109, cornering hard past orange cones" },
+  { src: turboInstall, alt: 'The engine bay with the front of the car apart and the turbo going in' },
+  { src: engine, alt: 'The turbo mounted beside the engine, seen from the passenger side' },
+  { src: interior, alt: 'The interior, with a Sparco race seat, red harness and suede steering wheel' },
+];
 ---
 <Base title="Cars" description="Rob Bouchard's 2013 Mazda MX-5: turbo kit, custom aero, MCS suspension and autocross with NE-SVT.">
   <div class="wrap cars">
     <h1>2013 Mazda MX-5</h1>
     <p class="lede">This is what I'm usually elbow deep in. It's a turbocharged autocross car, and it's never quite finished.</p>
-    <Image class="photo" src={photo} alt="Rob's black Mazda MX-5 with a large rear wing and front splitter, number 109, cornering hard past orange cones" widths={[640, 1200, 2000]} sizes="(max-width: 1200px) 100vw, 1152px" loading="eager" />
+    <PhotoCarousel label="Photos of the MX-5" photos={photos} />
     <dl class="outline">
       <div>
         <dt>Engine</dt>

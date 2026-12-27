@@ -6,6 +6,7 @@ dist/
 
 # Full-size original photos; the site uses the copies in src/assets
 /*.jpg
+/*.[hH][eE][iI][cC]
 
 # Original resume; the site has its own page
 /*.docx
