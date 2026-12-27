@@ -1,0 +1,104 @@
+---
+import Base from '../layouts/Base.astro';
+
+const skills = [
+  ['Languages', 'Go, Python, Bash/Shell, TypeScript/Node.js'],
+  ['Cloud and infrastructure', 'AWS (EKS, EC2, ECS/Fargate, RDS, CloudWatch, CloudFront, Organizations, Systems Manager, GuardDuty, Security Hub, Inspector), Azure, GCP, Terraform/OpenTofu, Ansible'],
+  ['Orchestration', 'Kubernetes (EKS, AKS), Docker, Helm'],
+  ['Data systems', 'OpenSearch, Kafka, PostgreSQL, Redis'],
+  ['Observability', 'Grafana, Prometheus, New Relic, PagerDuty, CloudWatch'],
+  ['CI/CD', 'GitHub Actions, Jenkins, Woodpecker CI'],
+  ['IT and compliance', 'Drata (SOC 2), JumpCloud (MDM), Google Workspace admin, Microsoft 365/Entra, Slack and Zoom admin'],
+  ['AI platforms', 'Multi-cloud AI model gateway/proxy (Azure, AWS, GCP), Claude/LLM-assisted development and testing, agentic and GenAI integration, MCP, Claude Agent SDK, Pi agent harness, AWS Bedrock AgentCore'],
+];
+
+const jobs = [
+  {
+    role: 'Infrastructure Engineer', company: 'Designalytics', dates: 'April 2026 – Present',
+    intro: 'Own cloud infrastructure, SOC 2 compliance, and IT operations.',
+    points: [
+      'Architecting centralized patch management across a multi-account AWS organization, using reusable OpenTofu modules deployed through CI/CD',
+      'Defined the account governance model, separating system administration from security responsibilities',
+      'Built Python tooling that automates risk assessment reporting for SOC 2',
+      'Selected a company-wide device management platform and am leading its rollout',
+      'Automating user provisioning across business applications to remove duplicate accounts',
+      'Built a lightweight, self-contained deployable version of the core application, plus an AI agent that redesigns its UI components',
+    ],
+  },
+  {
+    role: 'Cloud Platform Engineer', company: 'Pegasystems', dates: 'April 2024 – April 2026',
+    intro: 'Built and operated OpenSearch-as-a-Service on EKS, owning Go and Python code for cluster lifecycle and migration.',
+    points: [
+      'Built the first production tool on a new internal task framework, breaking the single- to multi-tenant OpenSearch migration into ordered tasks (re-indexing, snapshot/restore) with failure recovery and rollback',
+      'Designed a safe cluster-decommission process with migration verification, a 7-day soak, and pre-flight checks',
+      'Maintained the AI Gateway, a proxy routing Pega platform traffic to GenAI models on Azure, AWS, and GCP',
+    ],
+  },
+  {
+    role: 'Site Reliability Engineer', company: 'Pegasystems', dates: 'November 2021 – April 2024',
+    points: [
+      'Built Python automation with Rundeck and AWS APIs to auto-remediate recurring alert classes and reduce manual toil',
+      'Performed EC2 capacity planning and performance tuning, reducing production costs; participated in on-call rotation',
+    ],
+  },
+  {
+    role: 'Lead Cloud Operations Engineer', company: 'Nexthink', dates: 'November 2019 – November 2021',
+    points: [
+      'Managed AKS and EKS clusters for a global SaaS platform; promoted to U.S. team lead within one year',
+      'Drove CI/CD improvements in Jenkins and ran Terraform and Ansible IaC for on-demand environments',
+      'Built Grafana and New Relic observability dashboards for faster detection of performance issues',
+    ],
+  },
+  { role: 'Cloud & Systems Engineer', company: 'Whalley Computer Associates', dates: 'September 2018 – November 2019' },
+  { role: 'System Administrator', company: 'Dassault Systèmes', dates: 'December 2014 – September 2018' },
+];
+---
+<Base title="Resume" description="Rob Bouchard's resume: cloud platform and DevOps engineer with 10+ years in infrastructure.">
+  <div class="wrap resume">
+    <h1>Resume</h1>
+    <p class="lede">Cloud platform and DevOps engineer with 10+ years building and operating high-availability SaaS and AI-enabled infrastructure across AWS, Azure, and GCP. Go and Python automation, Kubernetes, Terraform/OpenTofu, and multi-account AWS governance, plus hands-on SOC 2 compliance and device management.</p>
+    <p class="contact">East US (Remote). <a href="https://www.linkedin.com/in/robbouchard">Find me on LinkedIn</a>.</p>
+
+    <h2>Work experience</h2>
+    {jobs.map((job) => (
+      <section class="row">
+        <div>
+          <h3>{job.role}</h3>
+          <p>{job.company}</p>
+          <p class="dates">{job.dates}</p>
+        </div>
+        <div>
+          {job.intro && <p>{job.intro}</p>}
+          {job.points && <ul>{job.points.map((p) => <li>{p}</li>)}</ul>}
+        </div>
+      </section>
+    ))}
+
+    <h2>Technical skills</h2>
+    <dl>
+      {skills.map(([name, list]) => <div class="row"><dt>{name}</dt><dd>{list}</dd></div>)}
+    </dl>
+
+    <h2>Education</h2>
+    <section class="row">
+      <h3>Salem State University</h3>
+      <p>Bachelor of Arts, 2010</p>
+    </section>
+  </div>
+</Base>
+<style>
+  .resume { padding-top: clamp(2rem, 5vw, 4rem); }
+  .lede { margin-top: 1rem; max-width: 46em; }
+  .contact { margin-top: 1rem; }
+  h2 { margin: 3.5rem 0 1rem; font-size: 1.75rem; font-stretch: 112%; }
+  .row { display: grid; grid-template-columns: 4fr 8fr; gap: .5rem 3rem; padding-block: 1.5rem; border-top: 1px solid var(--line); }
+  h3, dt { font-size: 1.1875rem; font-weight: 700; line-height: 1.3; }
+  .dates { color: var(--muted); font-size: .9375rem; }
+  dl, dd { margin: 0; }
+  dl .row { padding-block: 1rem; }
+  ul { padding-left: 1.1em; }
+  p + ul { margin-top: .75rem; }
+  li + li { margin-top: .5rem; }
+  li::marker { color: var(--cone); }
+  @media (max-width: 760px) { .row { grid-template-columns: minmax(0, 1fr); } }
+</style>

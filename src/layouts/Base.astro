@@ -5,7 +5,7 @@ import '../styles/global.css';
 interface Props { title?: string; description: string }
 const { title, description } = Astro.props;
 const fullTitle = title ? `${title} | Rob Bouchard` : 'Rob Bouchard';
-const nav = [['Computers', '/computers/'], ['Cars', '/cars/']];
+const nav = [['Computers', '/computers/'], ['Cars', '/cars/'], ['Resume', '/resume/']];
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 <!doctype html>
